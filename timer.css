@@ -1,0 +1,52 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box {
+    background-color: aqua;
+    align-items: center;
+    justify-content: center;
+    
+
+}
+
+.title1 {
+    font-size: 50px;
+    margin-top: 30vh;
+    margin-bottom: 10vh;
+    margin-left: 40vw;
+    color: rgb(75, 50, 14);
+}
+
+#countdown {
+    background-color: rgb(75, 50, 14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 140px;
+    color: #cbffea;
+    height: 200px;
+    width: 500px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 33vw;
+}
+
+
+
+.container {
+    margin: 20px 32vw;
+    display: flex;
+    gap: 40px;
+    font-size: 50px;
+}
+
+.buttons {
+    background-color: rgb(173, 249, 234);
+    padding: 10px 30px;
+    border-radius: 20px;
+    color: rgb(75, 50, 14);;
+}
+
