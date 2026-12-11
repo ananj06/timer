@@ -1,3 +1,34 @@
+/* mint choco (default theme) */
+body {
+    --background: url("background.svg");
+    --box: rgb(236, 255, 246);
+    --border: #371c00;
+    --dark: rgb(75, 50, 14);
+    --light: #d1ffe2;
+    --menu: aliceblue;
+}
+
+/* strawberry cream */
+body.strawberry-cream {
+    --background: url("background-strawberry.svg");
+    --box: #fff6ea;
+    --border: #a4384c;
+    --dark: #d0556a;
+    --light: #f5d3d3;
+    --menu: #fbf1e4;
+}
+
+/* blueberry butter */
+body.blueberry-butter {
+    --background: url("background-blueberry.svg");
+    --box: #fffbdc;
+    --border: #142a5c;
+    --dark: #1f3d7a;
+    --light: #cfe6ff;
+    --menu: #fffbdc;
+    --timer-text: #fff6c4;
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -9,7 +40,7 @@ body {
 }
 
 body {
-    background-image: url("background.svg");
+    background-image: var(--background);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -17,8 +48,8 @@ body {
 }
 
 .box {
-    background-color: rgb(236, 255, 246);
-    border: 5px solid #371c00;
+    background-color: var(--box);
+    border: 5px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,16 +59,16 @@ body {
 .title1 {
     font-size: 50px;
     margin: 0 0 40px;
-    color: rgb(75, 50, 14);
+    color: var(--dark);
 }
 
 #timer {
-    background-color: rgb(75, 50, 14);
+    background-color: var(--dark);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 140px;
-    color: #d1ffe2;
+    color: var(--timer-text, var(--light));
     height: 200px;
     width: 500px;
     margin: 0;
@@ -51,10 +82,67 @@ body {
 }
 
 .buttons {
-    background-color: #d1ffe2;
-    border: 2px solid rgb(75, 50, 14);
+    background-color: var(--light);
+    border: 2px solid var(--dark);
     padding: 10px 30px;
     border-radius: 20px;
-    color: rgb(75, 50, 14);
+    color: var(--dark);
     cursor: pointer;
+}
+
+.theme-wrapper {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+
+.theme {
+    margin: 0;
+    background-color: var(--menu);
+    border: 1px solid var(--dark);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.theme-list {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+    background-color: var(--menu);
+    border: 1px solid var(--dark);
+    border-radius: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.theme-list.open {
+    display: block;
+}
+
+.theme-option {
+    padding: 10px 14px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.theme-option:hover {
+    filter: brightness(0.9);
+}
+
+#mint-choco {
+    background-color: #d1ffe2;
+}
+
+#strawberry-cream {
+    background-color: #fad4d4;
+}
+
+#blueberry-butter {
+    background-color: #cfe6ff;
 }

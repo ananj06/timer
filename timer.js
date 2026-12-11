@@ -47,4 +47,34 @@ start.addEventListener("click", startTimer);
 stop.addEventListener("click", stopTimer);
 reset.addEventListener("click", resetTimer);
 
+const themeButton = document.getElementById("theme");
+const themeList = document.getElementById("theme-list");
+
+themeButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    themeList.classList.toggle("open");
+});
+
+// close the list when clicking anywhere outside it
+document.addEventListener("click", (event) => {
+    if (!themeList.contains(event.target)) {
+        themeList.classList.remove("open");
+    }
+});
+
 updateTimer();
+// switch themes: mint choco is the default, other themes add a class to <body>
+document.getElementById("mint-choco").addEventListener("click", () => {
+    document.body.className = "";
+    themeList.classList.remove("open");
+});
+
+document.getElementById("strawberry-cream").addEventListener("click", () => {
+    document.body.className = "strawberry-cream";
+    themeList.classList.remove("open");
+});
+
+document.getElementById("blueberry-butter").addEventListener("click", () => {
+    document.body.className = "blueberry-butter";
+    themeList.classList.remove("open");
+});
